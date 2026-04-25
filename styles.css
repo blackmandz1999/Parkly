@@ -1,0 +1,1800 @@
+/* ==========================================================================
+   Parkly DZ - Smart Parking Platform Styles (Enhanced)
+   ========================================================================== */
+
+/* ==========================================================================
+   CSS Variables - Design System
+   ========================================================================== */
+:root {
+    /* Colors */
+    --primary: #3B82F6;
+    --primary-dark: #2563EB;
+    --primary-light: #60A5FA;
+    --primary-glow: rgba(59, 130, 246, 0.4);
+    --dark-bg: #0F172A;
+    --surface: #1E293B;
+    --surface-light: #334155;
+    --surface-elevated: #273549;
+    --white: #FFFFFF;
+    --text-primary: #FFFFFF;
+    --text-secondary: #94A3B8;
+    --text-muted: #64748B;
+    --success: #22C55E;
+    --success-glow: rgba(34, 197, 94, 0.3);
+    --warning: #F59E0B;
+    --warning-glow: rgba(245, 158, 11, 0.3);
+    --danger: #EF4444;
+    --danger-glow: rgba(239, 68, 68, 0.3);
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, #3B82F6 0%, #8B5CF6 100%);
+    --gradient-dark: linear-gradient(180deg, #0F172A 0%, #1E293B 100%);
+    --gradient-card: linear-gradient(145deg, #1E293B 0%, #0F172A 100%);
+    --gradient-success: linear-gradient(135deg, #22C55E 0%, #10B981 100%);
+    --gradient-glow: radial-gradient(ellipse at center, var(--primary-glow) 0%, transparent 70%);
+    
+    /* Spacing */
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+    --space-2xl: 48px;
+    
+    /* Border Radius */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    --radius-full: 9999px;
+    
+    /* Shadows */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.4);
+    --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.5);
+    --shadow-glow: 0 0 20px rgba(59, 130, 246, 0.3);
+    --shadow-glow-lg: 0 0 60px rgba(59, 130, 246, 0.2);
+    
+    /* Transitions */
+    --transition-fast: 0.15s ease;
+    --transition-normal: 0.3s ease;
+    --transition-slow: 0.5s ease;
+    --transition-spring: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    --transition-bounce: 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    
+    /* Z-index */
+    --z-map: 0;
+    --z-header: 100;
+    --z-sheet: 200;
+    --z-toast: 300;
+    --z-modal: 400;
+    --z-particles: -1;
+}
+
+/* ==========================================================================
+   Reset & Base Styles
+   ========================================================================== */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--dark-bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* RTL Support */
+[dir="rtl"] {
+    direction: rtl;
+    text-align: right;
+}
+
+/* ==========================================================================
+   Splash Screen - Startup Feel
+   ========================================================================== */
+.splash-screen {
+    position: fixed;
+    inset: 0;
+    background: var(--dark-bg);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: splashFadeOut 0.5s ease 2.5s forwards;
+}
+
+.splash-content {
+    text-align: center;
+    z-index: 1;
+}
+
+.splash-logo {
+    width: 100px;
+    height: 100px;
+    background: var(--gradient-primary);
+    border-radius: var(--radius-xl);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto var(--space-lg);
+    font-size: 40px;
+    color: var(--white);
+    box-shadow: var(--shadow-glow-lg);
+    animation: logoPop 0.6s var(--transition-bounce);
+}
+
+@keyframes logoPop {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    60% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.splash-title {
+    font-size: 36px;
+    font-weight: 700;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: var(--space-sm);
+    animation: slideUp 0.5s ease 0.3s forwards;
+    opacity: 0;
+}
+
+.splash-tagline {
+    color: var(--text-secondary);
+    font-size: 16px;
+    margin-bottom: var(--space-xl);
+    animation: slideUp 0.5s ease 0.5s forwards;
+    opacity: 0;
+}
+
+.splash-loader {
+    width: 200px;
+    height: 4px;
+    background: var(--surface);
+    border-radius: var(--radius-full);
+    margin: 0 auto;
+    overflow: hidden;
+    animation: slideUp 0.5s ease 0.7s forwards;
+    opacity: 0;
+}
+
+.loader-bar {
+    height: 100%;
+    width: 30%;
+    background: var(--gradient-primary);
+    border-radius: var(--radius-full);
+    animation: loaderMove 1.5s ease-in-out infinite;
+}
+
+@keyframes loaderMove {
+    0% {
+        transform: translateX(-100%);
+    }
+    50% {
+        transform: translateX(250%);
+    }
+    100% {
+        transform: translateX(-100%);
+    }
+}
+
+.splash-particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.splash-particle {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: var(--primary);
+    border-radius: 50%;
+    opacity: 0.3;
+    animation: splashParticle 3s ease-in-out infinite;
+}
+
+.splash-particle:nth-child(1) {
+    top: 20%;
+    left: 20%;
+    animation-delay: 0s;
+}
+
+.splash-particle:nth-child(2) {
+    top: 30%;
+    right: 25%;
+    animation-delay: 0.5s;
+}
+
+.splash-particle:nth-child(3) {
+    bottom: 25%;
+    left: 30%;
+    animation-delay: 1s;
+}
+
+.splash-particle:nth-child(4) {
+    bottom: 35%;
+    right: 20%;
+    animation-delay: 1.5s;
+}
+
+.splash-particle:nth-child(5) {
+    top: 50%;
+    left: 50%;
+    animation-delay: 2s;
+}
+
+@keyframes splashParticle {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.3;
+    }
+    50% {
+        transform: scale(2);
+        opacity: 0.6;
+    }
+}
+
+@keyframes splashFadeOut {
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+/* Hide app initially */
+#app {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    opacity: 0;
+    animation: appFadeIn 0.5s ease 2.3s forwards;
+}
+
+@keyframes appFadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+/* ==========================================================================
+   Map Container
+   ========================================================================== */
+#map-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: var(--z-map);
+}
+
+#map-placeholder {
+    width: 100%;
+    height: 100%;
+    background: var(--dark-bg);
+    display: block;
+    position: relative;
+}
+
+#map-placeholder .map-fallback {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.map-loading {
+    text-align: center;
+    color: var(--text-secondary);
+}
+
+.map-loading .spinner {
+    width: 48px;
+    height: 48px;
+    border: 3px solid var(--surface);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto var(--space-md);
+}
+
+#google-map {
+    width: 100%;
+    height: 100%;
+}
+
+/* ==========================================================================
+   Enhanced Fallback Map
+   ========================================================================== */
+.map-fallback {
+    width: 100%;
+    height: 100%;
+    background: var(--dark-bg);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Grid Pattern */
+.map-grid {
+    position: absolute;
+    inset: 0;
+    background-image: 
+        linear-gradient(rgba(59, 130, 246, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59, 130, 246, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: gridMove 20s linear infinite;
+}
+
+@keyframes gridMove {
+    from {
+        background-position: 0 0;
+    }
+    to {
+        background-position: 50px 50px;
+    }
+}
+
+/* Animated Particles */
+.map-particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: var(--z-particles);
+}
+
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: var(--primary);
+    border-radius: 50%;
+    opacity: 0.3;
+    animation: particleFloat 8s ease-in-out infinite;
+}
+
+@keyframes particleFloat {
+    0%, 100% {
+        transform: translateY(0) translateX(0);
+        opacity: 0.3;
+    }
+    25% {
+        transform: translateY(-30px) translateX(10px);
+        opacity: 0.6;
+    }
+    50% {
+        transform: translateY(-10px) translateX(-10px);
+        opacity: 0.3;
+    }
+    75% {
+        transform: translateY(-40px) translateX(5px);
+        opacity: 0.5;
+    }
+}
+
+/* Roads Overlay */
+.map-roads {
+    position: absolute;
+    inset: 0;
+    opacity: 0.5;
+}
+
+.map-roads svg {
+    width: 100%;
+    height: 100%;
+}
+
+.road-main {
+    stroke-dasharray: 10 5;
+    animation: roadDash 30s linear infinite;
+}
+
+.road-secondary {
+    stroke-dasharray: 5 5;
+    animation: roadDash 40s linear infinite;
+}
+
+@keyframes roadDash {
+    to {
+        stroke-dashoffset: 1000;
+    }
+}
+
+/* Center Location Indicator */
+.map-center-indicator {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 5;
+}
+
+.center-dot {
+    width: 40px;
+    height: 40px;
+    background: var(--primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    font-size: 18px;
+    box-shadow: var(--shadow-glow-lg);
+    position: relative;
+    z-index: 2;
+}
+
+.pulse-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 40px;
+    height: 40px;
+    border: 2px solid var(--primary);
+    border-radius: 50%;
+    animation: pulseRing 2s ease-out infinite;
+    z-index: 1;
+}
+
+.pulse-ring.delay {
+    animation-delay: 1s;
+}
+
+.pulse-ring.delay {
+    width: 60px;
+    height: 60px;
+    animation-delay: 1.5s;
+}
+
+@keyframes pulseRing {
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.8;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(2.5);
+        opacity: 0;
+    }
+}
+
+/* Map Controls */
+.map-controls {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.map-control {
+    width: 40px;
+    height: 40px;
+    background: var(--surface);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-md);
+    color: var(--text-secondary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-fast);
+}
+
+.map-control:hover {
+    background: var(--surface-light);
+    color: var(--white);
+    transform: scale(1.1);
+}
+
+/* Map Attribution */
+.map-attribution {
+    position: absolute;
+    bottom: 16px;
+    left: 16px;
+    background: rgba(30, 41, 59, 0.8);
+    backdrop-filter: blur(10px);
+    padding: 8px 16px;
+    border-radius: var(--radius-full);
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Floating Search Header
+   ========================================================================== */
+.search-header {
+    position: fixed;
+    top: var(--space-lg);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: var(--z-header);
+    width: calc(100% - 32px);
+    max-width: 600px;
+}
+
+.search-container {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    background: rgba(30, 41, 59, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-full);
+    padding: var(--space-sm) var(--space-md);
+    box-shadow: var(--shadow-lg);
+    transition: var(--transition-normal);
+}
+
+.search-container:focus-within {
+    border-color: var(--primary);
+    box-shadow: var(--shadow-lg), var(--shadow-glow);
+    transform: scale(1.02);
+}
+
+.search-icon {
+    color: var(--text-secondary);
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#search-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-primary);
+    font-size: 16px;
+    font-family: inherit;
+    padding: var(--space-sm) 0;
+}
+
+#search-input::placeholder {
+    color: var(--text-muted);
+}
+
+.location-indicator {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 500;
+    padding: var(--space-xs) var(--space-sm);
+    background: rgba(59, 130, 246, 0.1);
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.location-indicator:hover {
+    background: rgba(59, 130, 246, 0.2);
+}
+
+/* ==========================================================================
+   Floating Action Buttons
+   ========================================================================== */
+.location-btn,
+.dashboard-btn {
+    position: fixed;
+    z-index: var(--z-header);
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: none;
+    background: var(--surface);
+    color: var(--text-primary);
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: var(--shadow-md);
+    transition: var(--transition-normal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.location-btn:hover,
+.dashboard-btn:hover {
+    background: var(--surface-light);
+    transform: scale(1.1);
+    box-shadow: var(--shadow-lg);
+}
+
+.location-btn {
+    left: var(--space-md);
+    bottom: 120px;
+}
+
+.dashboard-btn {
+    left: var(--space-md);
+    bottom: 180px;
+    background: var(--gradient-primary);
+}
+
+.dashboard-btn:hover {
+    background: linear-gradient(135deg, #4B92F7 0%, #9B6CFF 100%);
+}
+
+/* ==========================================================================
+   Bottom Sheet (Uber-style)
+   ========================================================================== */
+.bottom-sheet {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: var(--z-sheet);
+    background: var(--surface);
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.4);
+    transform: translateY(calc(100% - 80px));
+    transition: transform var(--transition-spring);
+    max-height: 70vh;
+    overflow: hidden;
+}
+
+.bottom-sheet.expanded {
+    transform: translateY(0);
+}
+
+.sheet-handle {
+    display: flex;
+    justify-content: center;
+    padding: var(--space-md) 0;
+    cursor: pointer;
+}
+
+.handle-bar {
+    width: 40px;
+    height: 4px;
+    background: var(--text-muted);
+    border-radius: var(--radius-full);
+    transition: var(--transition-fast);
+}
+
+.sheet-handle:hover .handle-bar {
+    background: var(--text-secondary);
+    width: 60px;
+}
+
+.sheet-content {
+    padding: 0 var(--space-lg) var(--space-lg);
+    overflow-y: auto;
+    max-height: calc(70vh - 40px);
+}
+
+/* Empty State */
+.sheet-empty {
+    text-align: center;
+    padding: var(--space-xl) 0;
+    color: var(--text-secondary);
+}
+
+.sheet-empty i {
+    font-size: 48px;
+    margin-bottom: var(--space-md);
+    opacity: 0.5;
+}
+
+.sheet-empty p {
+    font-size: 16px;
+}
+
+/* Hidden Utility */
+.hidden {
+    display: none !important;
+}
+
+/* ==========================================================================
+   Parking Details
+   ========================================================================== */
+.parking-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: var(--space-lg);
+}
+
+.parking-info h2 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: var(--space-xs);
+    color: var(--text-primary);
+}
+
+.parking-info .address {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.parking-rating {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    background: rgba(245, 158, 11, 0.15);
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: var(--radius-sm);
+    color: var(--warning);
+    font-weight: 600;
+}
+
+.parking-rating i {
+    font-size: 12px;
+}
+
+/* ==========================================================================
+   AI Prediction Section
+   ========================================================================== */
+.ai-section {
+    background: var(--dark-bg);
+    border-radius: var(--radius-lg);
+    padding: var(--space-md);
+    margin-bottom: var(--space-lg);
+    border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.ai-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-md);
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.ai-header i {
+    font-size: 18px;
+}
+
+.ai-badge {
+    background: var(--gradient-primary);
+    padding: 2px 8px;
+    border-radius: var(--radius-full);
+    font-size: 10px;
+    font-weight: 700;
+    margin-right: auto;
+}
+
+.ai-stats {
+    display: flex;
+    gap: var(--space-lg);
+    margin-bottom: var(--space-md);
+}
+
+.ai-stat {
+    text-align: center;
+}
+
+.stat-value {
+    display: block;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-primary);
+    transition: var(--transition-normal);
+}
+
+.stat-label {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.availability-indicator {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-sm) var(--space-md);
+    background: rgba(34, 197, 94, 0.1);
+    border-radius: var(--radius-md);
+    transition: var(--transition-normal);
+}
+
+.availability-indicator.yellow {
+    background: rgba(245, 158, 11, 0.1);
+}
+
+.availability-indicator.red {
+    background: rgba(239, 68, 68, 0.1);
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--success);
+    animation: pulse 2s infinite;
+}
+
+.availability-indicator.yellow .status-dot {
+    background: var(--warning);
+}
+
+.availability-indicator.red .status-dot {
+    background: var(--danger);
+}
+
+.status-text {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(1.2); }
+}
+
+/* ==========================================================================
+   Pricing Section
+   ========================================================================== */
+.pricing-section {
+    display: flex;
+    gap: var(--space-md);
+    margin-bottom: var(--space-lg);
+}
+
+.price-item {
+    flex: 1;
+    background: var(--dark-bg);
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+    text-align: center;
+}
+
+.price-label {
+    display: block;
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-bottom: var(--space-xs);
+}
+
+.price-value {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+/* ==========================================================================
+   Features Section
+   ========================================================================== */
+.features-section {
+    display: flex;
+    gap: var(--space-md);
+    margin-bottom: var(--space-lg);
+}
+
+.feature {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-xs);
+    padding: var(--space-md);
+    background: var(--dark-bg);
+    border-radius: var(--radius-md);
+    color: var(--text-secondary);
+    font-size: 12px;
+    transition: var(--transition-fast);
+}
+
+.feature:hover {
+    color: var(--primary);
+    background: rgba(59, 130, 246, 0.1);
+}
+
+.feature i {
+    font-size: 20px;
+}
+
+/* ==========================================================================
+   Book Button
+   ========================================================================== */
+.book-btn {
+    width: 100%;
+    height: 56px;
+    background: var(--gradient-primary);
+    border: none;
+    border-radius: var(--radius-lg);
+    color: var(--white);
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-md);
+    transition: var(--transition-normal);
+    position: relative;
+    overflow: hidden;
+}
+
+.book-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: var(--transition-slow);
+}
+
+.book-btn:hover::before {
+    left: 100%;
+}
+
+.book-btn:hover {
+    transform: scale(1.02);
+    box-shadow: var(--shadow-glow);
+}
+
+.book-btn:active {
+    transform: scale(0.98);
+}
+
+.book-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-text {
+    transition: var(--transition-fast);
+}
+
+.btn-price {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.btn-loader {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.spinner-small {
+    width: 24px;
+    height: 24px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: var(--white);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+/* ==========================================================================
+   Toast Notifications
+   ========================================================================== */
+#toast-container {
+    position: fixed;
+    top: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: var(--z-toast);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    pointer-events: none;
+}
+
+.toast {
+    padding: var(--space-md) var(--space-lg);
+    border-radius: var(--radius-md);
+    color: var(--white);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    box-shadow: var(--shadow-lg);
+    animation: toastIn 0.4s var(--transition-spring);
+    pointer-events: auto;
+    min-width: 280px;
+}
+
+.toast.success {
+    background: var(--success);
+}
+
+.toast.error {
+    background: var(--danger);
+}
+
+.toast.warning {
+    background: var(--warning);
+}
+
+.toast.info {
+    background: var(--primary);
+}
+
+.toast i {
+    font-size: 18px;
+}
+
+@keyframes toastIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.toast.hiding {
+    animation: toastOut 0.3s ease forwards;
+}
+
+@keyframes toastOut {
+    to {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.9);
+    }
+}
+
+/* ==========================================================================
+   Spinner Animation
+   ========================================================================== */
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.spinner {
+    width: 48px;
+    height: 48px;
+    border: 3px solid var(--surface);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+/* ==========================================================================
+   Parking Markers (Custom)
+   ========================================================================== */
+.parking-marker {
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    background: var(--surface);
+    border: 3px solid var(--primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: var(--shadow-md);
+    transition: var(--transition-normal);
+    z-index: 10;
+}
+
+.parking-marker::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: var(--primary);
+    opacity: 0;
+    animation: markerPulse 2s infinite;
+}
+
+.parking-marker:hover {
+    transform: scale(1.15);
+    box-shadow: var(--shadow-lg);
+}
+
+.parking-marker.selected {
+    background: var(--primary);
+    border-color: var(--white);
+    transform: scale(1.2);
+    z-index: 20;
+}
+
+.parking-marker.selected::after {
+    opacity: 0.3;
+}
+
+.parking-marker i {
+    color: var(--white);
+    font-size: 18px;
+}
+
+.marker-availability {
+    position: absolute;
+    bottom: -8px;
+    right: -8px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+}
+
+.marker-availability.green {
+    background: var(--success);
+}
+
+.marker-availability.yellow {
+    background: var(--warning);
+}
+
+.marker-availability.red {
+    background: var(--danger);
+}
+
+@keyframes markerPulse {
+    0% { transform: scale(1); opacity: 0.4; }
+    100% { transform: scale(2); opacity: 0; }
+}
+
+/* ==========================================================================
+   Responsive Design
+   ========================================================================== */
+@media (max-width: 768px) {
+    .search-header {
+        top: var(--space-md);
+        width: calc(100% - 24px);
+    }
+    
+    .search-container {
+        padding: var(--space-sm) var(--space-md);
+    }
+    
+    #search-input {
+        font-size: 14px;
+    }
+    
+    .location-btn,
+    .dashboard-btn {
+        width: 48px;
+        height: 48px;
+        font-size: 16px;
+    }
+    
+    .location-btn {
+        bottom: 100px;
+    }
+    
+    .dashboard-btn {
+        bottom: 160px;
+    }
+    
+    .bottom-sheet {
+        max-height: 60vh;
+    }
+    
+    .parking-header {
+        flex-direction: column;
+        gap: var(--space-sm);
+    }
+    
+    .ai-stats {
+        justify-content: space-around;
+    }
+    
+    .pricing-section {
+        flex-direction: column;
+    }
+    
+    .features-section {
+        flex-wrap: wrap;
+    }
+    
+    .feature {
+        min-width: calc(50% - var(--space-sm));
+    }
+}
+
+@media (max-width: 480px) {
+    .search-container {
+        padding: var(--space-xs) var(--space-md);
+    }
+    
+    .location-indicator span {
+        display: none;
+    }
+    
+    .parking-info h2 {
+        font-size: 20px;
+    }
+    
+    .stat-value {
+        font-size: 24px;
+    }
+    
+    .book-btn {
+        height: 52px;
+        font-size: 16px;
+    }
+}
+
+/* ==========================================================================
+   Animations - Enhanced Micro-interactions
+   ========================================================================== */
+.fade-in {
+    animation: fadeIn 0.5s ease forwards;
+}
+
+.slide-up {
+    animation: slideUp 0.5s var(--transition-spring) forwards;
+}
+
+.scale-in {
+    animation: scaleIn 0.3s var(--transition-spring) forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ==========================================================================
+   Enhanced Animations for Startup Feel
+   ========================================================================== */
+
+/* Page Load Animation */
+@keyframes pageLoad {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Floating Animation for Header */
+@keyframes float {
+    0%, 100% {
+        transform: translateX(-50%) translateY(0);
+    }
+    50% {
+        transform: translateX(-50%) translateY(-5px);
+    }
+}
+
+/* Glow Pulse */
+@keyframes glowPulse {
+    0%, 100% {
+        box-shadow: var(--shadow-lg), 0 0 20px var(--primary-glow);
+    }
+    50% {
+        box-shadow: var(--shadow-lg), 0 0 40px var(--primary-glow);
+    }
+}
+
+/* Shimmer Effect */
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+/* Bounce In */
+@keyframes bounceIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    70% {
+        transform: scale(0.9);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Ripple Effect */
+@keyframes ripple {
+    0% {
+        transform: scale(0);
+        opacity: 0.5;
+    }
+    100% {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+/* Wave Animation */
+@keyframes wave {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Skeleton Loading */
+@keyframes skeleton {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+/* Apply page load animation */
+#app {
+    animation: pageLoad 0.6s ease-out;
+}
+
+/* Search header floating effect */
+.search-header {
+    animation: float 6s ease-in-out infinite;
+    animation-delay: 1s;
+}
+
+/* Enhanced button interactions */
+.book-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.book-btn::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.book-btn:active::after {
+    width: 300px;
+    height: 300px;
+}
+
+/* Ripple effect for buttons */
+.ripple-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.ripple-btn .ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.4);
+    animation: ripple 0.6s linear;
+    transform: scale(0);
+}
+
+/* Skeleton loading state */
+.skeleton {
+    background: linear-gradient(
+        90deg,
+        var(--surface) 25%,
+        var(--surface-light) 50%,
+        var(--surface) 75%
+    );
+    background-size: 200% 100%;
+    animation: skeleton 1.5s infinite;
+    border-radius: var(--radius-sm);
+}
+
+/* Number counter animation */
+.counter {
+    display: inline-block;
+}
+
+.counter.animate {
+    animation: countUp 0.8s ease-out;
+}
+
+@keyframes countUp {
+    0% {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Marker bounce on hover */
+.parking-marker {
+    animation: markerDrop 0.5s var(--transition-bounce);
+}
+
+@keyframes markerDrop {
+    0% {
+        transform: translateY(-50px) scale(0);
+        opacity: 0;
+    }
+    60% {
+        transform: translateY(10px) scale(1.1);
+    }
+    100% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
+/* Bottom sheet enhanced animation */
+.bottom-sheet {
+    transition: transform 0.4s cubic-bezier(0.32, 0.72, 0, 1),
+                border-radius 0.3s ease;
+}
+
+.bottom-sheet.expanded {
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+}
+
+.bottom-sheet::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--primary), transparent);
+    opacity: 0.5;
+}
+
+/* Toast enhanced animations */
+.toast {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.toast::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: currentColor;
+    opacity: 0.5;
+}
+
+/* Card hover lift effect */
+.card-hover {
+    position: relative;
+}
+
+.card-hover::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--gradient-primary);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: -1;
+}
+
+.card-hover:hover::after {
+    opacity: 0.1;
+}
+
+/* Input focus glow */
+#search-input:focus {
+    text-shadow: 0 0 10px var(--primary-glow);
+}
+
+/* Feature icons hover scale */
+.feature {
+    position: relative;
+    overflow: hidden;
+}
+
+.feature::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.1),
+        transparent
+    );
+    transition: left 0.5s ease;
+}
+
+.feature:hover::before {
+    left: 100%;
+}
+
+/* AI section glow */
+.ai-section {
+    position: relative;
+    overflow: hidden;
+}
+
+.ai-section::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(
+        circle,
+        var(--primary-glow) 0%,
+        transparent 50%
+    );
+    opacity: 0.1;
+    animation: rotate 20s linear infinite;
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Price value highlight */
+.price-value {
+    position: relative;
+}
+
+.price-value::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--gradient-primary);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+}
+
+.price-value:hover::after {
+    transform: scaleX(1);
+}
+
+/* Status dot enhanced pulse */
+.status-dot {
+    position: relative;
+}
+
+.status-dot::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    background: inherit;
+    opacity: 0.3;
+    animation: statusPulse 2s ease-in-out infinite;
+}
+
+@keyframes statusPulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.3;
+    }
+    50% {
+        transform: scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* Location button pulse */
+.location-btn::before,
+.dashboard-btn::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 50%;
+    background: inherit;
+    opacity: 0;
+    z-index: -1;
+}
+
+.location-btn:hover::before,
+.dashboard-btn:hover::before {
+    animation: btnPulse 1s ease-out;
+}
+
+@keyframes btnPulse {
+    0% {
+        transform: scale(1);
+        opacity: 0.5;
+    }
+    100% {
+        transform: scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* Empty state icon animation */
+.sheet-empty i {
+    animation: iconFloat 3s ease-in-out infinite;
+}
+
+@keyframes iconFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Rating star animation */
+.parking-rating i {
+    animation: starPop 0.3s ease-out;
+    animation-delay: calc(var(--i) * 0.1s);
+}
+
+@keyframes starPop {
+    0% {
+        transform: scale(0);
+    }
+    50% {
+        transform: scale(1.3);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Success booking celebration */
+@keyframes celebrate {
+    0%, 100% {
+        transform: scale(1);
+    }
+    25% {
+        transform: scale(1.1) rotate(-5deg);
+    }
+    75% {
+        transform: scale(1.1) rotate(5deg);
+    }
+}
+
+.booking-success {
+    animation: celebrate 0.5s ease-out;
+}
+
+/* Number Animation */
+.animate-number {
+    display: inline-block;
+    transition: var(--transition-normal);
+}
+
+/* Card Hover Effect */
+.card-hover {
+    transition: var(--transition-normal);
+}
+
+.card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* Glassmorphism */
+.glass {
+    background: rgba(30, 41, 59, 0.8);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Gradient Text */
+.gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--dark-bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--surface-light);
+    border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+}
+
+/* Selection */
+::selection {
+    background: var(--primary);
+    color: var(--white);
+}
+
+/* Focus States */
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+/* Print Styles */
+@media print {
+    .search-header,
+    .bottom-sheet,
+    .location-btn,
+    .dashboard-btn {
+        display: none;
+    }
+}
